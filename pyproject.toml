@@ -13,6 +13,47 @@ dependencies = [
     "Pillow>=10.0",
     "PyYAML>=6.0",
 ]
+authors = [{name = "Udit Sankhadasariya"}]
+keywords = [
+    "wingman",
+    "dating-app",
+    "auto-swiper",
+    "ai-swiper",
+    "dating-automation",
+    "tinder-bot",
+    "bumble-bot",
+    "hinge-bot",
+    "dil-mil",
+    "adb-automation",
+    "ai-dating",
+    "profile-evaluation",
+    "claude",
+    "gemini",
+    "vision-model",
+    "screenshot-analysis",
+    "human-simulation",
+    "open-source",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 
 [project.scripts]
 wingman = "wingman.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/UditSankhadasariya/Wingman"
+Repository = "https://github.com/UditSankhadasariya/Wingman"
+Issues = "https://github.com/UditSankhadasariya/Wingman/issues"
+Documentation = "https://github.com/UditSankhadasariya/Wingman#readme"

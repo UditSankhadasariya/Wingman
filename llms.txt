@@ -1,0 +1,23 @@
+# Wingman
+
+> Open-source, AI-powered dating app auto-swiper that uses computer vision to evaluate profiles and swipe automatically on your behalf.
+
+Wingman connects to an Android phone via ADB (wireless or USB), scrolls through dating app profiles, captures screenshots, and sends them to an AI vision model (Claude or Gemini) for evaluation against user-defined criteria. It then performs LIKE or PASS swipes automatically. The system simulates human behavior — Gaussian-distributed timing, coordinate jitter, and natural scrolling patterns — to avoid detection.
+
+- **Language:** Python 3.9+
+- **License:** MIT
+- **Current target app:** Dil Mil (South Asian dating app)
+- **Planned support:** Hinge, Bumble, iPhone
+- **GitHub:** https://github.com/UditSankhadasariya/Wingman
+
+## Documentation
+
+- [README](https://github.com/UditSankhadasariya/Wingman/blob/main/README.md): Project overview, features, quickstart guide, and usage instructions
+- [ADB Setup](https://github.com/UditSankhadasariya/Wingman/blob/main/docs/ADB_SETUP.md): How to connect your Android phone via ADB over USB or Wi-Fi
+- [Configuration](https://github.com/UditSankhadasariya/Wingman/blob/main/docs/CONFIGURATION.md): All configuration options including swipe criteria, timing, coordinates, and AI model settings
+- [Claude Setup](https://github.com/UditSankhadasariya/Wingman/blob/main/docs/CLAUDE_SETUP.md): Setting up Anthropic Claude as the vision model for profile evaluation
+- [Gemini Setup](https://github.com/UditSankhadasariya/Wingman/blob/main/docs/GEMINI_SETUP.md): Setting up Google Gemini as the vision model for profile evaluation
+
+## Optional
+
+- [Roadmap](https://github.com/UditSankhadasariya/Wingman/blob/main/docs/ROADMAP.md): Planned features and future app/platform support
