@@ -2,6 +2,8 @@
 
 **Your AI wingman for dating apps. It swipes so you don't have to.**
 
+> Currently built for **[Dil Mil](https://dilmil.co/)** — the South Asian dating app.
+
 You know what a wingman does — scopes the room, filters the noise, and points you to the people worth your time. Wingman does exactly that, but for your dating apps. It runs on your laptop, connects to your Android phone wirelessly, and takes over the swiping. It watches every profile that comes through, evaluates it against your criteria, and swipes — all while your phone just sits on the table. You show up for the conversations that matter.
 
 ## The Problem
@@ -39,6 +41,7 @@ It's not a matching algorithm. It doesn't decide who you see. Your dating app st
 | [Set Up Claude](docs/CLAUDE_SETUP.md) | Configure Claude as your AI provider |
 | [Set Up Gemini](docs/GEMINI_SETUP.md) | Configure Gemini as your AI provider |
 | [Configuration](docs/CONFIGURATION.md) | Customize timing, sessions, autopilot, and more |
+| [Roadmap](docs/ROADMAP.md) | See what's coming next |
 
 ## Requirements
 
