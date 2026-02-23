@@ -1,0 +1,48 @@
+# Wingman Configuration
+# Copy this file to config.yaml and adjust for your setup.
+
+# --- AI Provider ---
+# Options: "claude" (Claude Code CLI) or "gemini" (Gemini CLI)
+provider: claude
+
+# Provider-specific model name
+# Claude: sonnet, haiku
+# Gemini: gemini-2.5-flash, gemini-2.5-pro
+provider_model: sonnet
+
+# Seconds to wait for AI response
+provider_timeout: 60
+
+# --- Criteria ---
+# Path to your swiping criteria file (plain text prompt sent to the AI)
+criteria_file: criteria.txt
+
+# --- ADB Device ---
+# null = auto-detect single connected device
+# Or specify: "192.168.1.100:5555" for WiFi, or USB serial
+device_serial: null
+
+# --- Screenshots ---
+screenshots_per_profile: 4
+save_screenshots: true
+screenshot_dir: debug_screenshots
+
+# --- Session behavior ---
+session_duration_mean_min: 10
+session_duration_std_min: 4
+break_duration_mean_min: 20
+break_duration_std_min: 10
+max_profiles_per_session: 50
+
+# Human confirmation for likes (false = asks before each LIKE swipe)
+full_autopilot: false
+
+# --- Timing (seconds) ---
+read_delay_mean: 1.0
+read_delay_std: 0.5
+post_swipe_delay_mean: 2.0
+post_swipe_delay_std: 0.8
+min_action_gap: 1.5
+
+# --- Logging ---
+log_file: swiper.log
