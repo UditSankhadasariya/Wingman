@@ -59,9 +59,62 @@ adb version
    device_serial: "XXXXXXXXXXXXXXX"
    ```
 
-### Option B: WiFi ADB Connection
+### Option B: Fully Wireless ADB (Android 11+ — Recommended, No Cable Needed)
 
-WiFi ADB lets you run Wingman without a USB cable. First set up via USB, then switch to wireless.
+This method requires **no USB cable at any point**. Your phone must be running Android 11 or higher.
+
+**Step 1: Enable Wireless Debugging on your phone**
+- Go to **Settings > System > Developer Options** (path may vary by manufacturer)
+- Scroll to **Wireless Debugging** and toggle it **ON**
+- A dialog will ask to allow wireless debugging on this network — tap **Allow**
+
+**Step 2: Pair your computer with the phone (one-time)**
+- On your phone, tap into **Wireless Debugging** settings
+- Tap **"Pair device with pairing code"**
+- A dialog will show a **6-digit code**, an **IP address**, and a **port** (e.g. `192.168.1.105:37123`)
+- **Don't close this dialog** — on your Mac, run:
+  ```bash
+  adb pair 192.168.1.105:37123
+  ```
+- Enter the **6-digit code** when prompted
+- You should see: `Successfully paired to 192.168.1.105:37123`
+
+**Step 3: Connect**
+- Go **back** to the main Wireless Debugging screen (close the pairing dialog)
+- Note the **IP address & port** shown under your device name (e.g. `192.168.1.105:41235`) — this is a **different port** than the pairing one
+- Run:
+  ```bash
+  adb connect 192.168.1.105:41235
+  ```
+- You should see: `connected to 192.168.1.105:41235`
+
+**Step 4: Verify**
+```bash
+adb devices
+```
+You should see:
+```
+List of devices attached
+192.168.1.105:41235    device
+```
+
+**Step 5: Update your code**
+
+In `dating_auto_swiper.py`, update the `device_serial` in CONFIG:
+```python
+"device_serial": "192.168.1.105:41235",
+```
+
+In `test_swipe.py`, update:
+```python
+DEVICE_SERIAL = "192.168.1.105:41235"
+```
+
+> **Note:** Pairing is one-time per computer. You only need to repeat `adb connect` after a reboot or if the port changes. Always check the Wireless Debugging screen for the current port.
+
+### Option C: WiFi ADB via USB (Legacy — Any Android Version)
+
+This method works on any Android version but requires a USB cable for initial setup each session.
 
 **Step 1: Initial setup via USB**
 ```bash
@@ -97,10 +150,14 @@ List of devices attached
 192.168.1.100:5555    device
 ```
 
-**Step 5: Update config.yaml**
-```yaml
-device_serial: "192.168.1.100:5555"
+**Step 5: Update your code**
+
+In `dating_auto_swiper.py`, update the `device_serial` in CONFIG:
+```python
+"device_serial": "192.168.1.100:5555",
 ```
+
+> **Note:** You must repeat this process after every phone reboot or DHCP renewal.
 
 ## Verifying Your Connection
 
@@ -150,10 +207,26 @@ adb devices
 - Make sure your phone and computer are on the **same WiFi network**
 - Some routers isolate devices (AP isolation) — check your router settings
 - WiFi ADB disconnects when the phone sleeps. Enable **Stay Awake** in Developer Options, or keep it charging
+- Use **5GHz WiFi** instead of 2.4GHz for better stability and speed
+- Keep your phone **plugged into a charger** — wireless ADB drains battery faster (and no USB to charge from)
 - If disconnected, reconnect with:
   ```bash
-  adb connect <phone-ip>:5555
+  adb connect <phone-ip>:<port>
   ```
+
+### Wireless Debugging port changed after reboot
+- The connection port changes every time you reboot or re-toggle Wireless Debugging
+- Go to **Settings > Developer Options > Wireless Debugging** and note the new port
+- Reconnect with the new port:
+  ```bash
+  adb connect <phone-ip>:<new-port>
+  ```
+- Update `device_serial` in your code to match
+
+### Wireless Debugging turned off after reboot
+- On most phones, Wireless Debugging disables itself after a restart
+- Re-enable it in **Developer Options > Wireless Debugging**
+- You do **not** need to re-pair — just `adb connect` with the new port
 
 ### "more than one device/emulator"
 - You have multiple devices connected. Specify the serial explicitly in `config.yaml`:
@@ -182,7 +255,10 @@ This interactive tool lets you test different swipe parameters and find the opti
 
 ## Security Note
 
-USB Debugging gives full access to your device. Disable it when not in use:
+USB Debugging and Wireless Debugging give full access to your device. Disable them when not in use:
 
 1. **Settings > Developer Options > USB Debugging > OFF**
-2. Or disable Developer Options entirely
+2. **Settings > Developer Options > Wireless Debugging > OFF**
+3. Or disable Developer Options entirely
+
+Wireless Debugging exposes your device to anyone on the same WiFi network. Always turn it off when you're done.

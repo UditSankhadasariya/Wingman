@@ -11,6 +11,14 @@
 
 You know what a wingman does -- scopes the room, filters the noise, and points you to the people worth your time. Wingman does exactly that, but for your dating apps. It runs on your laptop, connects to your Android phone wirelessly, and takes over the swiping. It watches every profile that comes through, evaluates it against your criteria, and swipes -- all while your phone just sits on the table. You show up for the conversations that matter.
 
+<div align="center">
+
+[![Watch the demo](https://img.youtube.com/vi/ZsM1gVjIWfY/0.jpg)](https://youtube.com/shorts/ZsM1gVjIWfY)
+
+**[▶ Watch the Demo](https://youtube.com/shorts/ZsM1gVjIWfY)**
+
+</div>
+
 ---
 
 ## Table of Contents
